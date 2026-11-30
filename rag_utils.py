@@ -17,7 +17,7 @@ from typing import Dict, List, Optional
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
 
-from config import CHUNK_SIZE, CHUNK_OVERLAP, TOP_K_RETRIEVAL
+from config import CHUNK_SIZE, CHUNK_OVERLAP, TOP_K_RETRIEVAL, GEMINI_EMBEDDING_MODEL, OPENAI_EMBEDDING_MODEL
 
 
 # ─── Data Classes ─────────────────────────────────────────────────────
@@ -199,7 +199,7 @@ def _get_embeddings(provider: str, api_key: str):
     if provider == "gemini":
         from langchain_google_genai import GoogleGenerativeAIEmbeddings
         return GoogleGenerativeAIEmbeddings(
-            model="models/embedding-001",
+            model=GEMINI_EMBEDDING_MODEL,
             google_api_key=api_key,
         )
     elif provider == "groq":
@@ -208,14 +208,14 @@ def _get_embeddings(provider: str, api_key: str):
         # For simplicity, we skip embeddings and RAG won't be available with Groq alone.
         from langchain_openai import OpenAIEmbeddings
         return OpenAIEmbeddings(
-            model="text-embedding-3-small",
+            model=OPENAI_EMBEDDING_MODEL,
             openai_api_key=api_key,
             openai_api_base="https://api.groq.com/openai/v1",
         )
     else:
         from langchain_openai import OpenAIEmbeddings
         return OpenAIEmbeddings(
-            model="text-embedding-3-small",
+            model=OPENAI_EMBEDDING_MODEL,
             openai_api_key=api_key,
         )
 

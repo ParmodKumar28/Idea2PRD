@@ -10,11 +10,11 @@ CHUNK_OVERLAP = 200        # Overlap between consecutive chunks
 TOP_K_RETRIEVAL = 5        # Number of top chunks to retrieve per query
 
 # ─── Model Defaults ──────────────────────────────────────────────────
-GEMINI_MODEL = "gemini-2.0-flash"
-OPENAI_MODEL = "gpt-4o-mini"
-GROQ_MODEL = "llama-3.3-70b-versatile"
+GEMINI_MODEL = "gemini-3.8-flash"
+OPENAI_MODEL = "gpt-6-luna"
+GROQ_MODEL = "openai/gpt-oss-120b"
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
-GEMINI_EMBEDDING_MODEL = "models/embedding-001"
+GEMINI_EMBEDDING_MODEL = "models/gemini-embedding-001"
 OPENAI_EMBEDDING_MODEL = "text-embedding-3-small"
 
 # ─── LLM Parameters ──────────────────────────────────────────────────
